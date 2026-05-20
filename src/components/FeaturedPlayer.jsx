@@ -5,10 +5,10 @@ const tracks = {
     title: "ME DIO COLOR",
     artist: "Kiwa x JcovKTM",
     badge: "0-100% PREPARADO",
-    artwork: "https://lh3.googleusercontent.com/aida-public/AB6AXuCD_kR-j2GjsqSNy-sxmxxpVR3fMA-0zwFSO2EZ3l4s66a_jgd_zhCNCOYtUL8Ki9MEhS9FKyv7x67eaHBFGmW4-KzDNs_GVbDGb-spPwDxW8wywdSLCWUKkASGitppKtY0Lk8W3o7RmDu62Zbd7o1S8dEQMA6cQRwWsxDMQ47XN_M4TrYn__6sDAyYbeFvt6J8D5DPuJ4-8ZpViaBblqxsfc1jjLX6xXJhTMnZVNbZOYnV4hJYoklNfNxoCjkyysWvydaNfVacTU4",
-    localUrl: "/audio/me_dio_color.mp3",
+    artwork: "https://img.youtube.com/vi/cpp8iARZEc4/maxresdefault.jpg",
+    localUrl: "/audio/Kiwaa, JcovKTM - Me dió color (Video Oficial) - Kiwa.mp3",
     remoteUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-    videoId: null
+    videoId: "cpp8iARZEc4"
   },
   deborah: {
     title: "DEBORAH",
@@ -47,6 +47,19 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
   const [statusText, setStatusText] = useState('SEÑAL_DE_AUDIO_PAUSADA')
   const [engineText, setEngineText] = useState('ESTADO_DE_REPRODUCCIÓN: DETENIDO')
   const [fallbackActive, setFallbackActive] = useState(false)
+  const [coverSrc, setCoverSrc] = useState('/images/artwork_mediodolor.jpg')
+
+  // Sincronizar el cover de la portada
+  useEffect(() => {
+    setCoverSrc(`/images/artwork_${currentTrackKey}.jpg`)
+  }, [currentTrackKey])
+
+  const handleCoverError = () => {
+    const fallbackUrl = tracks[currentTrackKey].artwork
+    if (coverSrc !== fallbackUrl) {
+      setCoverSrc(fallbackUrl)
+    }
+  }
 
   const audioRef = useRef(null)
   const canvasRef = useRef(null)
@@ -131,7 +144,7 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
     if (audio) {
       audio.src = tracks[trackKey].localUrl
       audio.load()
-      
+
       if (shouldPlay) {
         // Wait for load and play
         setTimeout(() => {
@@ -157,7 +170,7 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
 
     console.warn(`[Audio Fallback] Local MP3 not found. Loading CORS-safe remote URL for: ${track.title}`)
     setFallbackActive(true)
-    
+
     // Remember play state to resume after source swap
     const wasPlaying = isPlaying
 
@@ -222,18 +235,18 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
     const canvas = canvasRef.current
     if (!canvas) return
     const canvasCtx = canvas.getContext('2d')
-    
+
     const handleResize = () => {
       canvas.width = canvas.clientWidth * window.devicePixelRatio
       canvas.height = canvas.clientHeight * window.devicePixelRatio
     }
-    
+
     handleResize()
     window.addEventListener('resize', handleResize)
 
     const draw = () => {
       animationFrameRef.current = requestAnimationFrame(draw)
-      
+
       const width = canvas.width
       const height = canvas.height
 
@@ -364,8 +377,9 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
             <div className="md:col-span-1">
               <div className="aspect-square bg-[#42312a] border border-[#5a4136] flex items-center justify-center relative group overflow-hidden">
                 <img
-                  src={track.artwork}
+                  src={coverSrc}
                   alt={track.title}
+                  onError={handleCoverError}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute bottom-2 left-2 font-mono-data text-[10px] text-[#c8c6c6] bg-black/60 px-2 py-1">
@@ -476,7 +490,7 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
         </div>
 
         {/* YouTube Bento Releases Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
           {Object.entries(tracks)
             .filter(([_, t]) => t.videoId !== null)
             .map(([key, t]) => (
@@ -501,7 +515,7 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
                 </div>
                 <div className="p-6 space-y-4">
                   <h4 className="font-display-lg text-[32px] uppercase min-h-[64px]">
-                    {t.title} (XERON x JCOV KTM)
+                    {t.title} ({t.artist.toUpperCase()})
                   </h4>
                   <div className="flex gap-2">
                     <button

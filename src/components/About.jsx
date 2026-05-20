@@ -1,6 +1,16 @@
-import React from 'react'
+import React, { useState } from 'react'
+
+const REMOTE_ABOUT_IMAGE = "https://lh3.googleusercontent.com/aida/ADBb0uiu855udv-OROakCfY9OXvsWZzPdAFB_Bi7qO80TPsNg7GjXAdqJGLMeJS2wFAszwj2jkPQoyANQOK-Q8oPIYXoWvCsgUwcF_flCtFqimoxtxFy5trwxl8TPaQjGdHwCXROB8Xa-6a2USVzeJL7FQMpL-GnWJRTOHbt5GH2j-HC7vPYOYLOhEdGIOIuaDZAIg8YNc242ipjMWj6ujnIKRv8P8Vgl0vQDSYwNofG7Ne8JBwreUUd4U7GPkhbJDrc6a2HJWW3pjBTbQ"
 
 function About() {
+  const [aboutSrc, setAboutSrc] = useState('/images/about_portrait.jpg')
+
+  const handleImgError = () => {
+    if (aboutSrc !== REMOTE_ABOUT_IMAGE) {
+      setAboutSrc(REMOTE_ABOUT_IMAGE)
+    }
+  }
+
   return (
     <section className="py-24 px-4 md:px-16 flex flex-col md:flex-row gap-16 items-center" id="about">
       <div className="w-full md:w-1/2 relative">
@@ -8,7 +18,8 @@ function About() {
         <img
           alt="Portrait"
           className="w-full border-2 border-[#5a4136] grayscale hover:grayscale-0 transition-all duration-500"
-          src="https://lh3.googleusercontent.com/aida/ADBb0uiu855udv-OROakCfY9OXvsWZzPdAFB_Bi7qO80TPsNg7GjXAdqJGLMeJS2wFAszwj2jkPQoyANQOK-Q8oPIYXoWvCsgUwcF_flCtFqimoxtxFy5trwxl8TPaQjGdHwCXROB8Xa-6a2USVzeJL7FQMpL-GnWJRTOHbt5GH2j-HC7vPYOYLOhEdGIOIuaDZAIg8YNc242ipjMWj6ujnIKRv8P8Vgl0vQDSYwNofG7Ne8JBwreUUd4U7GPkhbJDrc6a2HJWW3pjBTbQ"
+          src={aboutSrc}
+          onError={handleImgError}
         />
       </div>
       

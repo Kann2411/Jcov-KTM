@@ -1,13 +1,26 @@
-import React from 'react'
+import React, { useState } from 'react'
+
+const REMOTE_HERO_IMAGE = "https://lh3.googleusercontent.com/aida-public/AB6AXuCDbCg213TlImHwGOfRe6PVjZpKm8EC0AKlcWn_CqKRgvN6AaM41_twPK3s0_u53p6NB3dgwKovdfyioYl2b-_r8zTJKRLDAxulDjxc7oXadL_Yjli75ocptObK_0gkptvEUXc6uPXflDZXfBt7nSkiSPMJwsq5PiWKsjKOgoqRSxX28A7LJ9UvCFraYqUq3x2JICZJrFSCOCtarirevFzUpQKArtrSbimDZQoEbKoXK_hEiLSJo4o8KNqs3GyOgICI3geb3Y57cTQ"
 
 function Hero({ onSprintClick }) {
+  const [heroSrc, setHeroSrc] = useState('/images/Hero.png')
+
+  const handleImgError = () => {
+    if (heroSrc === '/images/Hero.png') {
+      setHeroSrc('/images/jcov_smoke.jpg')
+    } else if (heroSrc === '/images/jcov_smoke.jpg') {
+      setHeroSrc(REMOTE_HERO_IMAGE)
+    }
+  }
+
   return (
     <section className="relative h-screen w-full flex items-center justify-start px-4 md:px-16 overflow-hidden">
       <div className="absolute inset-0 z-0 flex items-center justify-center overflow-hidden">
         <img
           alt="Hero image"
           className="min-w-full min-h-full object-cover grayscale opacity-60"
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDbCg213TlImHwGOfRe6PVjZpKm8EC0AKlcWn_CqKRgvN6AaM41_twPK3s0_u53p6NB3dgwKovdfyioYl2b-_r8zTJKRLDAxulDjxc7oXadL_Yjli75ocptObK_0gkptvEUXc6uPXflDZXfBt7nSkiSPMJwsq5PiWKsjKOgoqRSxX28A7LJ9UvCFraYqUq3x2JICZJrFSCOCtarirevFzUpQKArtrSbimDZQoEbKoXK_hEiLSJo4o8KNqs3GyOgICI3geb3Y57cTQ"
+          src={heroSrc}
+          onError={handleImgError}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#1d100a] via-transparent to-transparent"></div>
       </div>
