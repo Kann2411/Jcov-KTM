@@ -359,6 +359,7 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
         {/* Native Audio Tag */}
         <audio
           ref={audioRef}
+          src={tracks.mediodolor.localUrl}
           onTimeUpdate={handleTimeUpdate}
           onLoadedMetadata={handleLoadedMetadata}
           onError={handleAudioError}
@@ -460,30 +461,7 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
                   IR AL LABORATORIO
                 </a>
 
-                {/* Sports selector */}
-                <div className="flex items-center gap-2 border border-[#5a4136] px-4 py-2.5 bg-[#180b06]">
-                  <span className="font-mono-data text-[10px] text-[#c8c6c6] uppercase select-none">
-                    PISTA:
-                  </span>
-                  <select
-                    value={currentTrackKey}
-                    onChange={(e) => handleTrackSelect(e.target.value, isPlaying)}
-                    className="bg-transparent text-[#ff6600] font-label-sm uppercase outline-none cursor-pointer border-none py-0 focus:ring-0 text-xs font-bold"
-                  >
-                    <option value="mediodolor" className="bg-[#2b1c16] text-[#f8ddd2]">
-                      ME DIO COLOR
-                    </option>
-                    <option value="deborah" className="bg-[#2b1c16] text-[#f8ddd2]">
-                      DEBORAH
-                    </option>
-                    <option value="ilusionado" className="bg-[#2b1c16] text-[#f8ddd2]">
-                      ILUSIONADO
-                    </option>
-                    <option value="incomprendido" className="bg-[#2b1c16] text-[#f8ddd2]">
-                      INCOMPRENDIDO
-                    </option>
-                  </select>
-                </div>
+
               </div>
             </div>
           </div>
@@ -520,16 +498,18 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
                   <div className="flex gap-2">
                     <button
                       onClick={() => onPlayVideo(t.videoId)}
-                      className="flex-1 bg-[#42312a] border border-[#aa8a7d] text-[#f8ddd2] py-3 font-label-sm uppercase tracking-widest hover:bg-white hover:text-black transition-all text-center text-xs cursor-pointer"
+                      className={`${key === 'mediodolor' ? 'flex-1' : 'w-full'} bg-[#42312a] border border-[#aa8a7d] text-[#f8ddd2] py-3 font-label-sm uppercase tracking-widest hover:bg-white hover:text-black transition-all text-center text-xs cursor-pointer`}
                     >
                       VER VIDEO
                     </button>
-                    <button
-                      onClick={() => onEscuchar(key)}
-                      className="flex-1 bg-[#ff6600] text-[#561d00] py-3 font-label-sm uppercase tracking-widest hover:brightness-110 transition-all text-center text-xs font-bold cursor-pointer"
-                    >
-                      ESCUCHAR
-                    </button>
+                    {key === 'mediodolor' && (
+                      <button
+                        onClick={() => onEscuchar(key)}
+                        className="flex-1 bg-[#ff6600] text-[#561d00] py-3 font-label-sm uppercase tracking-widest hover:brightness-110 transition-all text-center text-xs font-bold cursor-pointer"
+                      >
+                        ESCUCHAR
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>
