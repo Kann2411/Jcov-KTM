@@ -202,7 +202,7 @@ function Knob({ label, value, onChange }) {
           style={{ transform: `rotate(${angle}deg)` }}
         ></div>
       </div>
-      <span className="knob-value font-mono-data text-xs text-[#ffb596] select-none">
+      <span className="knob-value font-mono-data text-xs text-[#93c5fd] select-none">
         {Math.round(value)}%
       </span>
     </div>
@@ -413,10 +413,10 @@ function SonicGarage() {
   const sprintSeconds = (4.2 - ((bpm - 90) / 50) * 2.0).toFixed(1)
 
   return (
-    <section className="py-24 px-4 md:px-16 bg-[#261812] border-b-2 border-[#5a4136]" id="beat-lab">
+    <section className="py-24 px-4 md:px-16 bg-[#0a1024] border-b-2 border-[#273763]" id="beat-lab">
       <div className="flex flex-col md:flex-row justify-between items-end mb-16">
         <div>
-          <h2 className="font-display-lg text-[64px] md:text-[96px] uppercase text-[#ff6600] leading-none">
+          <h2 className="font-display-lg text-[64px] md:text-[96px] uppercase text-[#2563eb] leading-none">
             GARAJE SÓNICO
           </h2>
           <p className="font-label-sm text-[#c8c6c6] mt-4 uppercase tracking-widest text-xs md:text-sm">
@@ -429,16 +429,16 @@ function SonicGarage() {
       </div>
 
       {/* Control panel for Synth */}
-      <div className="bg-[#2b1c16] border-2 border-[#ff6600] p-6 relative overflow-hidden orange-glow">
-        <div className="absolute top-0 right-0 p-4 font-mono-data text-[#ff6600] opacity-50 hidden sm:block">
+      <div className="bg-[#121b36] border-2 border-[#2563eb] p-6 relative overflow-hidden blue-glow">
+        <div className="absolute top-0 right-0 p-4 font-mono-data text-[#2563eb] opacity-50 hidden sm:block">
           ESTADO_DEL_MOTOR: {isPlaying ? 'ACTIVO' : 'DETENIDO'}
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
           {/* Controls Side: Knobs & BPM */}
-          <div className="lg:col-span-1 flex flex-col justify-between space-y-6 bg-[#180b06] p-6 border border-[#5a4136]">
+          <div className="lg:col-span-1 flex flex-col justify-between space-y-6 bg-[#050811] p-6 border border-[#273763]">
             <div>
-              <h3 className="font-display-lg text-2xl text-[#ff6600] uppercase mb-2">MODULAR SYNTH PANEL</h3>
+              <h3 className="font-display-lg text-2xl text-[#2563eb] uppercase mb-2">MODULAR SYNTH PANEL</h3>
               <p className="font-label-sm text-[#c8c6c6] text-[10px]">
                 ARRASTRA LOS CONTROLES PARA MODULAR EL SONIDO
               </p>
@@ -469,10 +469,10 @@ function SonicGarage() {
             </div>
 
             {/* BPM Slider */}
-            <div className="space-y-2 pt-2 border-t border-[#5a4136]/20">
+            <div className="space-y-2 pt-2 border-t border-[#273763]/20">
               <div className="flex justify-between items-center font-mono-data text-xs">
                 <span className="text-[#c8c6c6]">TEMPO (BPM):</span>
-                <span className="text-[#ff6600] font-bold">{bpm} BPM</span>
+                <span className="text-[#2563eb] font-bold">{bpm} BPM</span>
               </div>
               <input
                 type="range"
@@ -483,14 +483,14 @@ function SonicGarage() {
                   setBpm(parseInt(e.target.value))
                   setPreset('custom')
                 }}
-                className="w-full h-1 bg-[#362620] rounded-lg appearance-none cursor-pointer accent-[#ff6600]"
+                className="w-full h-1 bg-[#152042] rounded-lg appearance-none cursor-pointer accent-[#2563eb]"
               />
             </div>
           </div>
 
           {/* Sequencer Grid Side */}
-          <div className="lg:col-span-2 flex flex-col justify-between space-y-6 bg-[#180b06] p-6 border border-[#5a4136]">
-            <div className="flex justify-between items-center font-mono-data text-xs border-b border-[#5a4136]/30 pb-2">
+          <div className="lg:col-span-2 flex flex-col justify-between space-y-6 bg-[#050811] p-6 border border-[#273763]">
+            <div className="flex justify-between items-center font-mono-data text-xs border-b border-[#273763]/30 pb-2">
               <span className="text-[#c8c6c6] uppercase font-bold">MATRIZ SECUENCIADORA SÓNICA:</span>
               <div className="flex gap-4">
                 <button
@@ -500,7 +500,7 @@ function SonicGarage() {
                 >
                   LIMPIAR
                 </button>
-                <span className="text-[#ff6600] font-bold text-xs">GRID ACTIVO</span>
+                <span className="text-[#2563eb] font-bold text-xs">GRID ACTIVO</span>
               </div>
             </div>
 
@@ -508,7 +508,7 @@ function SonicGarage() {
             <div className="space-y-3 select-none overflow-x-auto pb-2 scrollbar-thin">
               {/* Row 1: Kick */}
               <div className="flex items-center gap-3 min-w-[500px]">
-                <span className="font-label-sm text-[#ff6600] text-[10px] w-14 uppercase tracking-tighter text-right font-bold select-none">
+                <span className="font-label-sm text-[#2563eb] text-[10px] w-14 uppercase tracking-tighter text-right font-bold select-none">
                   KICK
                 </span>
                 <div className="flex gap-1.5 flex-1 justify-between">
@@ -559,7 +559,7 @@ function SonicGarage() {
 
               {/* Row 4: Synth */}
               <div className="flex items-center gap-3 min-w-[500px]">
-                <span className="font-label-sm text-[#ffb596] w-14 text-[10px] uppercase tracking-tighter text-right font-bold select-none">
+                <span className="font-label-sm text-[#93c5fd] w-14 text-[10px] uppercase tracking-tighter text-right font-bold select-none">
                   SYNTH BASS
                 </span>
                 <div className="flex gap-1.5 flex-1 justify-between">
@@ -576,11 +576,11 @@ function SonicGarage() {
             </div>
 
             {/* Control Actions */}
-            <div className="flex flex-wrap gap-4 items-center justify-between border-t border-[#5a4136]/30 pt-4">
+            <div className="flex flex-wrap gap-4 items-center justify-between border-t border-[#273763]/30 pt-4">
               <div className="flex flex-wrap gap-4 items-center">
                 <button
                   onClick={toggleSequencer}
-                  className="bg-[#ff6600] text-[#561d00] px-6 py-3 font-display-lg text-lg uppercase flex items-center gap-2 hover:brightness-110 transition-all orange-glow font-bold cursor-pointer"
+                  className="bg-[#2563eb] text-white px-6 py-3 font-display-lg text-lg uppercase flex items-center gap-2 hover:brightness-110 transition-all blue-glow font-bold cursor-pointer"
                 >
                   <span className="material-symbols-outlined">
                     {isPlaying ? 'pause_circle' : 'play_circle'}
@@ -589,19 +589,19 @@ function SonicGarage() {
                 </button>
 
                 {/* Preset selector */}
-                <div className="flex items-center gap-2 border border-[#5a4136] px-3 py-2 bg-[#2b1c16]">
+                <div className="flex items-center gap-2 border border-[#273763] px-3 py-2 bg-[#121b36]">
                   <span className="font-mono-data text-[9px] text-[#c8c6c6] uppercase select-none">
                     PRESETS:
                   </span>
                   <select
                     value={preset}
                     onChange={handlePresetChange}
-                    className="bg-transparent text-[#ff6600] font-label-sm uppercase outline-none cursor-pointer border-none py-0 focus:ring-0 text-[10px] font-bold"
+                    className="bg-transparent text-[#2563eb] font-label-sm uppercase outline-none cursor-pointer border-none py-0 focus:ring-0 text-[10px] font-bold"
                   >
-                    <option value="trap" className="bg-[#2b1c16] text-[#f8ddd2]">TRAP UNDERGROUND</option>
-                    <option value="techno" className="bg-[#2b1c16] text-[#f8ddd2]">HARD TECHNO NITRO</option>
-                    <option value="cyberpunk" className="bg-[#2b1c16] text-[#f8ddd2]">CYBERPUNK ACID</option>
-                    <option value="custom" className="bg-[#2b1c16] text-[#f8ddd2]">CUSTOM BEAT</option>
+                    <option value="trap" className="bg-[#121b36] text-[#e0f2fe]">TRAP UNDERGROUND</option>
+                    <option value="techno" className="bg-[#121b36] text-[#e0f2fe]">HARD TECHNO NITRO</option>
+                    <option value="cyberpunk" className="bg-[#121b36] text-[#e0f2fe]">CYBERPUNK ACID</option>
+                    <option value="custom" className="bg-[#121b36] text-[#e0f2fe]">CUSTOM BEAT</option>
                   </select>
                 </div>
               </div>
@@ -609,7 +609,7 @@ function SonicGarage() {
               {/* Legends */}
               <div className="hidden sm:flex gap-3 text-[9px] font-label-sm text-[#c8c6c6]/60">
                 <span className="flex items-center gap-1">
-                  <span className="w-2.5 h-2.5 bg-[#ff6600] inline-block"></span> KICK
+                  <span className="w-2.5 h-2.5 bg-[#2563eb] inline-block"></span> KICK
                 </span>
                 <span className="flex items-center gap-1">
                   <span className="w-2.5 h-2.5 bg-[#009cfc] inline-block"></span> SNARE
@@ -618,7 +618,7 @@ function SonicGarage() {
                   <span className="w-2.5 h-2.5 bg-[#c8c6c6] inline-block"></span> HIHAT
                 </span>
                 <span className="flex items-center gap-1">
-                  <span className="w-2.5 h-2.5 bg-[#ffb596] inline-block"></span> SYNTH
+                  <span className="w-2.5 h-2.5 bg-[#93c5fd] inline-block"></span> SYNTH
                 </span>
               </div>
             </div>

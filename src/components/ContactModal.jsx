@@ -37,17 +37,17 @@ function ContactModal({ isOpen, onClose }) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="modal-content relative bg-[#2b1c16] border-2 border-[#5a4136] max-w-lg w-full p-8 shadow-[0_0_50px_rgba(0,0,0,0.8)]"
+        className="modal-content relative bg-[#121b36] border-2 border-[#273763] max-w-lg w-full p-8 shadow-[0_0_50px_rgba(0,0,0,0.8)]"
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-[#c8c6c6] hover:text-[#ffb596] transition-colors flex items-center gap-1 font-label-sm"
+          className="absolute top-4 right-4 text-[#c8c6c6] hover:text-[#93c5fd] transition-colors flex items-center gap-1 font-label-sm"
         >
           <span className="material-symbols-outlined text-[24px]">close</span>
         </button>
 
-        <div className="border-b-2 border-[#5a4136] pb-4 mb-6">
-          <h3 className="font-display-lg text-3xl text-[#ffb596] uppercase">INICIAR CONEXIÓN</h3>
+        <div className="border-b-2 border-[#273763] pb-4 mb-6">
+          <h3 className="font-display-lg text-3xl text-[#93c5fd] uppercase">INICIAR CONEXIÓN</h3>
           <p className="font-label-sm text-[#c8c6c6] text-xs">
             ENVÍA TUS PARÁMETROS PARA TRABAJO DE PRODUCCIÓN O CONTRATACIÓN
           </p>
@@ -64,7 +64,7 @@ function ContactModal({ isOpen, onClose }) {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full bg-[#180b06] border border-[#5a4136] focus:border-[#ff6600] text-[#f8ddd2] px-4 py-2 font-body-md focus:outline-none"
+              className="w-full bg-[#050811] border border-[#273763] focus:border-[#2563eb] text-[#e0f2fe] px-4 py-2 font-body-md focus:outline-none"
             />
           </div>
 
@@ -78,7 +78,7 @@ function ContactModal({ isOpen, onClose }) {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-[#180b06] border border-[#5a4136] focus:border-[#ff6600] text-[#f8ddd2] px-4 py-2 font-body-md focus:outline-none"
+              className="w-full bg-[#050811] border border-[#273763] focus:border-[#2563eb] text-[#e0f2fe] px-4 py-2 font-body-md focus:outline-none"
             />
           </div>
 
@@ -90,7 +90,7 @@ function ContactModal({ isOpen, onClose }) {
               id="contact-type"
               value={projectType}
               onChange={(e) => setProjectType(e.target.value)}
-              className="w-full bg-[#180b06] border border-[#5a4136] focus:border-[#ff6600] text-[#f8ddd2] px-4 py-2 font-body-md focus:outline-none cursor-pointer"
+              className="w-full bg-[#050811] border border-[#273763] focus:border-[#2563eb] text-[#e0f2fe] px-4 py-2 font-body-md focus:outline-none cursor-pointer"
             >
               <option value="PRODUCCIÓN DE BEAT (EXCLUSIVO)">PRODUCCIÓN DE BEAT (EXCLUSIVO)</option>
               <option value="MEZCLA Y MASTERIZACIÓN">MEZCLA Y MASTERIZACIÓN</option>
@@ -109,7 +109,7 @@ function ContactModal({ isOpen, onClose }) {
               required
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="w-full bg-[#180b06] border border-[#5a4136] focus:border-[#ff6600] text-[#f8ddd2] px-4 py-2 font-body-md focus:outline-none resize-none"
+              className="w-full bg-[#050811] border border-[#273763] focus:border-[#2563eb] text-[#e0f2fe] px-4 py-2 font-body-md focus:outline-none resize-none"
               placeholder="Escribe detalles del proyecto, BPM sugerido o referencias..."
             ></textarea>
           </div>
@@ -117,12 +117,12 @@ function ContactModal({ isOpen, onClose }) {
           <button
             type="submit"
             disabled={isSending || isSent}
-            className="w-full bg-[#ff6600] text-[#561d00] py-3 font-display-lg text-lg uppercase tracking-wider orange-glow transition-all hover:bg-white hover:text-black font-bold flex items-center justify-center min-h-[48px]"
+            className="w-full bg-[#2563eb] text-white py-3 font-display-lg text-lg uppercase tracking-wider blue-glow transition-all hover:bg-white hover:text-black font-bold flex items-center justify-center min-h-[48px]"
           >
             {isSending ? (
               <span className="animate-pulse">ENVIANDO TELEMETRÍA...</span>
             ) : isSent ? (
-              <span className="text-[#ff6600]">CONEXIÓN ESTABLECIDA // ENVIADO</span>
+              <span className="text-[#2563eb]">CONEXIÓN ESTABLECIDA // ENVIADO</span>
             ) : (
               'TRANSMITIR ENTRADA'
             )}

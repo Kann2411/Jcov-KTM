@@ -33,7 +33,7 @@ function App() {
   }
 
   return (
-    <div className="bg-[#1d100a] text-[#f8ddd2] min-h-screen font-body-md selection:bg-[#ff6600] selection:text-[#561d00] overflow-x-hidden">
+    <div className="bg-[#0a0f1d] text-[#e0f2fe] min-h-screen font-body-md selection:bg-[#2563eb] selection:text-white overflow-x-hidden">
       {/* Barra de navegación */}
       <Navbar onContactClick={() => setIsContactOpen(true)} />
 

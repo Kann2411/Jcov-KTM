@@ -253,7 +253,7 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
       if (!isPlaying || !analyserRef.current) {
         // Slow decay visualizer
         canvasCtx.clearRect(0, 0, width, height)
-        canvasCtx.strokeStyle = 'rgba(255, 181, 150, 0.1)'
+        canvasCtx.strokeStyle = 'rgba(147, 197, 253, 0.1)'
         canvasCtx.lineWidth = 1.5
         canvasCtx.beginPath()
         canvasCtx.moveTo(0, height - 1)
@@ -274,7 +274,7 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
       canvasCtx.clearRect(0, 0, width, height)
 
       // KTM Grid
-      canvasCtx.strokeStyle = 'rgba(90, 65, 32, 0.12)'
+      canvasCtx.strokeStyle = 'rgba(37, 99, 235, 0.12)'
       canvasCtx.lineWidth = 1
       const gridSpacing = width / 12
       for (let i = 0; i < 12; i++) {
@@ -286,9 +286,9 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
 
       // Neon Gradient
       const gradient = canvasCtx.createLinearGradient(0, height, 0, 0)
-      gradient.addColorStop(0, 'rgba(255, 102, 0, 0.02)')
-      gradient.addColorStop(0.5, 'rgba(255, 102, 0, 0.4)')
-      gradient.addColorStop(1, '#ff6600')
+      gradient.addColorStop(0, 'rgba(37, 99, 235, 0.02)')
+      gradient.addColorStop(0.5, 'rgba(37, 99, 235, 0.4)')
+      gradient.addColorStop(1, '#2563eb')
       canvasCtx.fillStyle = gradient
 
       // Draw spectrum bars
@@ -303,7 +303,7 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
       }
 
       // Bottom baseline
-      canvasCtx.strokeStyle = 'rgba(255, 181, 150, 0.2)'
+      canvasCtx.strokeStyle = 'rgba(147, 197, 253, 0.2)'
       canvasCtx.lineWidth = 1.5
       canvasCtx.beginPath()
       canvasCtx.moveTo(0, height - 1)
@@ -349,9 +349,9 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
   const progressPercent = duration ? (currentTime / duration) * 100 : 0
 
   return (
-    <section className="py-24 px-4 md:px-16 bg-[#180b06]" id="music">
+    <section className="py-24 px-4 md:px-16 bg-[#050811]" id="music">
       <div className="flex flex-col md:flex-row justify-between items-end mb-16">
-        <h2 className="font-display-lg text-display-lg uppercase text-[#ff6600]">PISTAS RECIENTES</h2>
+        <h2 className="font-display-lg text-display-lg uppercase text-[#2563eb]">PISTAS RECIENTES</h2>
         <p className="font-label-sm text-[#c8c6c6] mb-2 uppercase">Agresión Pura / Texturas Metálicas</p>
       </div>
 
@@ -368,15 +368,15 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
         />
 
         {/* Engine Control Panel (Featured Player) */}
-        <div className="bg-[#2b1c16] border-2 border-[#ff6600] p-6 relative overflow-hidden orange-glow">
-          <div className="absolute top-0 right-0 p-4 font-mono-data text-[#ff6600] opacity-50 hidden sm:block">
+        <div className="bg-[#121b36] border-2 border-[#2563eb] p-6 relative overflow-hidden blue-glow">
+          <div className="absolute top-0 right-0 p-4 font-mono-data text-[#2563eb] opacity-50 hidden sm:block">
             {engineText}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
             {/* Left Column: Cover */}
             <div className="md:col-span-1">
-              <div className="aspect-square bg-[#42312a] border border-[#5a4136] flex items-center justify-center relative group overflow-hidden">
+              <div className="aspect-square bg-[#1d2c5e] border border-[#273763] flex items-center justify-center relative group overflow-hidden">
                 <img
                   src={coverSrc}
                   alt={track.title}
@@ -395,7 +395,7 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
                 <h3 className="font-display-lg text-[42px] sm:text-[64px] uppercase leading-none">
                   {track.title}
                 </h3>
-                <span className="font-mono-data text-[#ff6600] text-xs sm:text-base border border-[#ff6600] px-2 py-1 bg-[#ff6600]/10">
+                <span className="font-mono-data text-[#2563eb] text-xs sm:text-base border border-[#2563eb] px-2 py-1 bg-[#2563eb]/10">
                   {track.badge}
                 </span>
               </div>
@@ -405,10 +405,10 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
                 <div
                   ref={progressRef}
                   onClick={handleSeek}
-                  className="h-4 w-full bg-[#180b06] border border-[#5a4136] relative cursor-pointer"
+                  className="h-4 w-full bg-[#050811] border border-[#273763] relative cursor-pointer"
                 >
                   <div
-                    className="absolute top-0 left-0 h-full bg-[#ff6600] shadow-[0_0_15px_rgba(255,102,0,0.6)]"
+                    className="absolute top-0 left-0 h-full bg-[#2563eb] shadow-[0_0_15px_rgba(37,99,235,0.6)]"
                     style={{ width: `${progressPercent}%` }}
                   ></div>
                 </div>
@@ -429,14 +429,14 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
                     ))}
                   </div>
 
-                  <span className={`text-[#ff6600] ${isPlaying ? 'animate-pulse' : ''}`}>
+                  <span className={`text-[#2563eb] ${isPlaying ? 'animate-pulse' : ''}`}>
                     {statusText}
                   </span>
                 </div>
 
                 {/* Real-time canvas telemetry visualizer */}
-                <div className="relative bg-[#180b06] border border-[#5a4136]/30 h-16 w-full overflow-hidden mt-4">
-                  <div className="absolute top-1 left-2 font-mono-data text-[9px] text-[#ff6600]/60 select-none pointer-events-none">
+                <div className="relative bg-[#050811] border border-[#273763]/30 h-16 w-full overflow-hidden mt-4">
+                  <div className="absolute top-1 left-2 font-mono-data text-[9px] text-[#2563eb]/60 select-none pointer-events-none">
                     TELEMETRÍA DE FRECUENCIA // VELOCIDAD SÓNICA
                   </div>
                   <canvas ref={canvasRef} className="w-full h-full block"></canvas>
@@ -447,7 +447,7 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
               <div className="flex flex-wrap gap-4 items-center">
                 <button
                   onClick={togglePlay}
-                  className="bg-[#ff6600] text-[#561d00] px-8 py-3 font-display-lg text-xl uppercase flex items-center gap-2 hover:brightness-110 transition-all font-bold"
+                  className="bg-[#2563eb] text-white px-8 py-3 font-display-lg text-xl uppercase flex items-center gap-2 hover:brightness-110 transition-all font-bold"
                 >
                   <span className="material-symbols-outlined">
                     {isPlaying ? 'pause_circle' : 'play_circle'}
@@ -456,7 +456,7 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
                 </button>
                 <a
                   href="#beat-lab"
-                  className="border border-[#aa8a7d] text-[#f8ddd2] px-8 py-3 font-label-sm uppercase hover:bg-white hover:text-black transition-all"
+                  className="border border-[#56698f] text-[#e0f2fe] px-8 py-3 font-label-sm uppercase hover:bg-white hover:text-black transition-all"
                 >
                   IR AL LABORATORIO
                 </a>
@@ -474,9 +474,9 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
             .map(([key, t]) => (
               <div
                 key={key}
-                className="bg-[#2b1c16] border border-[#5a4136] group hover:border-[#ff6600] transition-all"
+                className="bg-[#121b36] border border-[#273763] group hover:border-[#2563eb] transition-all"
               >
-                <div className="aspect-video bg-[#42312a] overflow-hidden relative">
+                <div className="aspect-video bg-[#1d2c5e] overflow-hidden relative">
                   <img
                     alt={`${t.title} Thumbnail`}
                     className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
@@ -486,7 +486,7 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
                     onClick={() => onPlayVideo(t.videoId)}
                     className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity w-full h-full border-none cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-[#ff6600] text-6xl">
+                    <span className="material-symbols-outlined text-[#2563eb] text-6xl">
                       play_circle
                     </span>
                   </button>
@@ -498,14 +498,14 @@ function FeaturedPlayer({ trackToPlay, onPlayVideo, onEscuchar }) {
                   <div className="flex gap-2">
                     <button
                       onClick={() => onPlayVideo(t.videoId)}
-                      className={`${key === 'mediodolor' ? 'flex-1' : 'w-full'} bg-[#42312a] border border-[#aa8a7d] text-[#f8ddd2] py-3 font-label-sm uppercase tracking-widest hover:bg-white hover:text-black transition-all text-center text-xs cursor-pointer`}
+                      className={`${key === 'mediodolor' ? 'flex-1' : 'w-full'} bg-[#1d2c5e] border border-[#56698f] text-[#e0f2fe] py-3 font-label-sm uppercase tracking-widest hover:bg-white hover:text-black transition-all text-center text-xs cursor-pointer`}
                     >
                       VER VIDEO
                     </button>
                     {key === 'mediodolor' && (
                       <button
                         onClick={() => onEscuchar(key)}
-                        className="flex-1 bg-[#ff6600] text-[#561d00] py-3 font-label-sm uppercase tracking-widest hover:brightness-110 transition-all text-center text-xs font-bold cursor-pointer"
+                        className="flex-1 bg-[#2563eb] text-white py-3 font-label-sm uppercase tracking-widest hover:brightness-110 transition-all text-center text-xs font-bold cursor-pointer"
                       >
                         ESCUCHAR
                       </button>

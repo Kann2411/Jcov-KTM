@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #ffb596;
-  --color-primary-container: #ff6600;
-  --color-on-primary-container: #561d00;
+  --color-primary: #93c5fd;
+  --color-primary-container: #2563eb;
+  --color-on-primary-container: #ffffff;
   --color-secondary: #c8c6c6;
   --color-secondary-fixed-dim: #c8c6c6;
   --color-tertiary: #9ccaff;
   --color-tertiary-container: #009cfc;
-  --color-surface: #1d100a;
-  --color-on-surface: #f8ddd2;
-  --color-surface-container-lowest: #180b06;
-  --color-surface-container-low: #261812;
-  --color-surface-container: #2b1c16;
-  --color-surface-container-highest: #42312a;
-  --color-surface-container-high: #362620;
-  --color-outline: #aa8a7d;
-  --color-outline-variant: #5a4136;
+  --color-surface: #0a0f1d;
+  --color-on-surface: #e0f2fe;
+  --color-surface-container-lowest: #050811;
+  --color-surface-container-low: #0a1024;
+  --color-surface-container: #121b36;
+  --color-surface-container-highest: #1d2c5e;
+  --color-surface-container-high: #152042;
+  --color-outline: #56698f;
+  --color-outline-variant: #273763;
   --color-error: #ffb4ab;
 
   --spacing-unit: 8px;
@@ -42,9 +42,9 @@
 }
 
 /* Custom Utility classes & component styles */
-@utility orange-glow {
-  box-shadow: 0 0 25px rgba(255, 102, 0, 0.35);
-  border-color: #ff6600 !important;
+@utility blue-glow {
+  box-shadow: 0 0 25px rgba(37, 99, 235, 0.35);
+  border-color: #2563eb !important;
 }
 
 @utility scrollbar-thin {
@@ -53,10 +53,10 @@
     width: 6px;
   }
   &::-webkit-scrollbar-track {
-    background: #180b06;
+    background: #050811;
   }
   &::-webkit-scrollbar-thumb {
-    background: #ff6600;
+    background: #2563eb;
     border-radius: 3px;
   }
 }
@@ -67,8 +67,8 @@
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background-color: #180b06;
-  border: 2px solid #5a4136;
+  background-color: #050811;
+  border: 2px solid #273763;
   cursor: ns-resize;
   box-shadow: inset 0 2px 4px rgba(0,0,0,0.6), 0 1px 2px rgba(255,255,255,0.05);
   display: flex;
@@ -79,19 +79,19 @@
 }
 
 .knob-container:hover {
-  border-color: #ff6600;
+  border-color: #2563eb;
 }
 
 .knob-indicator {
   position: absolute;
   width: 2px;
   height: 12px;
-  background-color: #ff6600;
+  background-color: #2563eb;
   top: 4px;
   left: calc(50% - 1px);
   transform-origin: 1px 22px;
   border-radius: 1px;
-  box-shadow: 0 0 8px #ff6600;
+  box-shadow: 0 0 8px #2563eb;
 }
 
 /* Sequencer Pads */
@@ -100,8 +100,8 @@
   width: 100%;
   max-width: 32px;
   min-width: 24px;
-  background-color: #261812;
-  border: 1px solid rgba(90, 65, 54, 0.4);
+  background-color: #0a1024;
+  border: 1px solid rgba(39, 55, 99, 0.4);
   border-radius: 2px;
   cursor: pointer;
   transition: all 0.1s cubic-bezier(0.16, 1, 0.3, 1);
@@ -109,8 +109,8 @@
 }
 
 .seq-pad:hover {
-  border-color: #ffb596;
-  background-color: #2b1c16;
+  border-color: #93c5fd;
+  background-color: #121b36;
 }
 
 /* Step Sequencer Playhead overlay (when step is playing) */
@@ -124,9 +124,9 @@
 
 /* Neon Glows by Channel */
 .row-kick-active {
-  background-color: #ff6600 !important;
-  border-color: #ffb596 !important;
-  box-shadow: 0 0 14px rgba(255, 102, 0, 0.85), inset 0 1px 2px rgba(255,255,255,0.4);
+  background-color: #2563eb !important;
+  border-color: #93c5fd !important;
+  box-shadow: 0 0 14px rgba(37, 99, 235, 0.85), inset 0 1px 2px rgba(255,255,255,0.4);
 }
 
 .row-snare-active {
@@ -142,9 +142,9 @@
 }
 
 .row-synth-active {
-  background-color: #ffb596 !important;
+  background-color: #93c5fd !important;
   border-color: #ffffff !important;
-  box-shadow: 0 0 14px rgba(255, 181, 150, 0.85), inset 0 1px 2px rgba(255,255,255,0.4);
+  box-shadow: 0 0 14px rgba(147, 197, 253, 0.85), inset 0 1px 2px rgba(255,255,255,0.4);
 }
 
 /* Featured Player visualizer bars */
@@ -158,8 +158,8 @@
 .visualizer-bar {
   width: 3px;
   height: 15%;
-  background-color: #ff6600;
-  box-shadow: 0 0 5px rgba(255, 102, 0, 0.5);
+  background-color: #2563eb;
+  box-shadow: 0 0 5px rgba(37, 99, 235, 0.5);
   transition: height 0.08s ease-out;
 }
 

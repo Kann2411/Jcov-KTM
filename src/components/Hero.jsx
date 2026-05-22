@@ -22,7 +22,7 @@ function Hero({ onSprintClick }) {
           src={heroSrc}
           onError={handleImgError}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#1d100a] via-transparent to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0f1d] via-transparent to-transparent"></div>
       </div>
       <div className="relative z-10 max-w-4xl">
         <h1
@@ -32,7 +32,7 @@ function Hero({ onSprintClick }) {
           DISEÑADO&nbsp;
           <div className="inline-block md:block">PARA EL&nbsp;</div>
           <div className="inline-block md:block">
-            <span className="text-[#ff6600]" style={{ textShadow: 'rgba(255, 102, 0, 0.4) 0px 0px 30px' }}>
+            <span className="text-[#2563eb]" style={{ textShadow: 'rgba(37, 99, 235, 0.4) 0px 0px 30px' }}>
               RITMO
             </span>
           </div>
@@ -43,13 +43,13 @@ function Hero({ onSprintClick }) {
         <div className="flex flex-col sm:flex-row gap-4">
           <button
             onClick={onSprintClick}
-            className="bg-[#ff6600] text-[#561d00] px-10 py-4 font-display-lg text-[20px] md:text-[24px] uppercase tracking-wider orange-glow hover:brightness-110 transition-all font-bold"
+            className="bg-[#2563eb] text-white px-10 py-4 font-display-lg text-[20px] md:text-[24px] uppercase tracking-wider blue-glow hover:brightness-110 transition-all font-bold"
           >
             START SPRINT
           </button>
           <a
             href="#music"
-            className="inline-block text-center border-2 border-[#f8ddd2] text-[#f8ddd2] px-10 py-4 font-display-lg text-[20px] md:text-[24px] uppercase tracking-wider hover:bg-white hover:text-black transition-all"
+            className="inline-block text-center border-2 border-[#e0f2fe] text-[#e0f2fe] px-10 py-4 font-display-lg text-[20px] md:text-[24px] uppercase tracking-wider hover:bg-white hover:text-black transition-all"
           >
             ÚLTIMOS LANZAMIENTOS
           </a>
@@ -58,8 +58,8 @@ function Hero({ onSprintClick }) {
       
       {/* Decorative UI Element */}
       <div className="absolute bottom-10 right-16 hidden md:block" id="decorative-bpm">
-        <div className="flex flex-col items-end border-r-4 border-[#ff6600] pr-4">
-          <span className="font-mono-data text-[#ff6600]">0-100 BPM / 2.8s</span>
+        <div className="flex flex-col items-end border-r-4 border-[#2563eb] pr-4">
+          <span className="font-mono-data text-[#2563eb]">0-100 BPM / 2.8s</span>
           <span className="font-label-sm text-[#c8c6c6]">AUDIO DE ALTO RENDIMIENTO</span>
         </div>
       </div>
